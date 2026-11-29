@@ -28,6 +28,11 @@ As I started running an ME: Andromeda inspired Starfinder 2e campaign I found so
 - Automatically regenerates the Force Field's hit points at the start of your turn.
 - - Requires you to apply "Effect: Force Field" from the item, basically it checks what the starting value of it is when applied.
 - Reminds you that it might negate critical hits you take.
+**Knight of Golarion: Iomedae's Shield**
+- A macro for the Iomedae's Shield feat. Select your token, target up to 5 allies, and run:
+  `game.modules.get("sf2e-anachronism-automation").macros.iomedaesShield();`
+- Gives you and your targets a force field (14 HP, 26 at level 10, 37 at level 16) for 1 minute, plus 1 hour of immunity.
+- The shield regenerates on the creator's turn (2, 5 or 7 HP) and does not trigger the critical hit reminder.
 
 **Battery Recharge**
 - An inventory button that allows you to recharge all batteries in your inventory with a single click!

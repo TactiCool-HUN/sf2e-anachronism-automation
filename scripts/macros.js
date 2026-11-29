@@ -289,7 +289,44 @@ async function iomedaesShield() {
         regen = 5;
     }
 
-    ui.notifications.info(`Iomedae's Shield: ${hp} HP, regen ${regen}, for ${tokens.length} creatures.`);
+        // Skip anyone who already got the shield in the last hour
+    const eligible = tokens.filter(t => !t.actor.itemTypes.effect.some(e => e.slug === "iomedaes-shield-immunity"));
+    const skipped = tokens.length - eligible.length;
+    if (skipped > 0) ui.notifications.warn(`${skipped} creature(s) are still immune to Iomedae's Shield.`);
+
+    const shieldEffect = {
+        name: "Effect: Iomedae's Shield",
+        type: "effect",
+        img: "icons/magic/defensive/armor-green-hex.webp",
+        system: {
+            slug: "effect-force-field",
+            context: { origin: { actor: actor.uuid } },
+            tokenIcon: { show: true },
+            duration: { unit: "minutes", value: 1, expiry: "turn-start" },
+            badge: { type: "counter", value: hp },
+            description: { value: "Granted by Iomedae's Shield. A force field that regenerates on its creator's turn. It does not protect against critical hits." }
+        },
+        flags: {
+            "sf2e-anachronism-automation": { iomedaesShield: { regen: regen, max: hp } }
+        }
+    };
+
+    const immunityEffect = {
+        name: "Iomedae's Shield Immunity",
+        type: "effect",
+        img: "icons/svg/shield.svg",
+        system: {
+            slug: "iomedaes-shield-immunity",
+            tokenIcon: { show: false },
+            duration: { unit: "hours", value: 1, expiry: "turn-start" },
+            description: { value: "Recently protected by Iomedae's Shield. Immune to it for 1 hour." }
+        }
+    };
+
+    for (const token of eligible) {
+        await applyEffectToAlly(token, shieldEffect);
+        await applyEffectToAlly(token, immunityEffect);
+    }
 }
 
 
