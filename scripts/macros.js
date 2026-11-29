@@ -289,7 +289,7 @@ async function iomedaesShield() {
         regen = 5;
     }
 
-        // Skip anyone who already got the shield in the last hour
+// Skip anyone who already got the shield in the last hour
     const eligible = tokens.filter(t => !t.actor.itemTypes.effect.some(e => e.slug === "iomedaes-shield-immunity"));
     const skipped = tokens.length - eligible.length;
     if (skipped > 0) ui.notifications.warn(`${skipped} creature(s) are still immune to Iomedae's Shield.`);
