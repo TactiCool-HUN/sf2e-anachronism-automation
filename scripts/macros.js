@@ -8,6 +8,7 @@ Hooks.once("ready", () => {
         mod.macros.toggleEnvironmentalProtection = toggleEnvironmentalProtection;
         mod.macros.resetEnvironmentalProtection = resetEnvironmentalProtection;
         mod.macros.getEm = getEm;
+        mod.macros.iomedaesShield = iomedaesShield;
     }
     game.socket.on("module.sf2e-anachronism-automation", async (data) => {
         if (!game.user.isGM) return;
@@ -265,6 +266,30 @@ async function getEm() {
     for (token of ally_tokens) {
         await applyEffectToAlly(token, effectGetEm);
     }
+}
+
+async function iomedaesShield() {
+    const actor = getActor();
+    if (!actor) return;
+
+    // Who gets the shield: you, plus up to 5 targeted allies
+    const myToken = actor.getActiveTokens()[0];
+    const allyTokens = [...game.user.targets].filter(t => t.actor !== actor);
+    if (allyTokens.length > 5) return ui.notifications.warn("Iomedae's Shield covers at most 5 allies!");
+    const tokens = myToken ? [myToken, ...allyTokens] : allyTokens;
+
+    // How strong the shield is, based on your level
+    let hp = 14;
+    let regen = 2;
+    if (actor.level >= 16) {
+        hp = 37;
+        regen = 7;
+    } else if (actor.level >= 10) {
+        hp = 26;
+        regen = 5;
+    }
+
+    ui.notifications.info(`Iomedae's Shield: ${hp} HP, regen ${regen}, for ${tokens.length} creatures.`);
 }
 
 
