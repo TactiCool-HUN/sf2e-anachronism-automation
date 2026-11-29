@@ -237,8 +237,28 @@ Hooks.on('ready', () => {
 
             effect.update({ "system.badge.value": badgeValue });
         });
+        Hooks.on('pf2e.startTurn', async (combatant) => {
+            const owner = combatant.actor;
+            if (!owner) return;
+
+            // Refresh every Iomedae's Shield that this combatant created
+            for (const token of canvas.tokens.placeables) {
+                const effect = token.actor?.itemTypes.effect.find(e =>
+                    e.slug === 'effect-force-field' &&
+                    e.system.context?.origin?.actor === owner.uuid
+                );
+                if (!effect) continue;
+
+                const info = effect.getFlag('sf2e-anachronism-automation', 'iomedaesShield');
+                if (!info) continue;
+
+                const current = effect.system.badge?.value ?? 0;
+                await effect.update({ "system.badge.value": Math.min(current + info.regen, info.max) });
+            }
+        });        
         Hooks.on('createItem', async (item, options, userId) => {
             console.log('create');
+            if (item.getFlag('sf2e-anachronism-automation', 'iomedaesShield')) return;
             if (item.type === 'effect' && item.slug === 'effect-force-field') {
                 const badgeValue = item.system.badge?.value ?? 0;
                 console.log('force');
@@ -261,6 +281,7 @@ Hooks.on('ready', () => {
             }
         });
         Hooks.on('deleteItem', async (item, options, userId) => {
+            if (item.getFlag('sf2e-anachronism-automation', 'iomedaesShield')) return;
             if (item.type === 'effect' && item.slug === 'effect-force-field') {
                 item.parent.setFlag('sf2e-anachronism-automation', 'force-field-regen', 0);
             }
