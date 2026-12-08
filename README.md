@@ -49,7 +49,8 @@ If you have suggestions for settings or features please let me know by opening a
 
 ## Contributors
 
-[mechamaya](https://github.com/mechamaya) has made a wonderful little update for me while I was busy with university, lots of thanks to her too! 
+[mechamaya](https://github.com/mechamaya) has made a wonderful little update for me while I was busy with university, lots of thanks to her too!
+[Michael_B](https://github.com/Michael-B-23) contributed the Iomedae's Shield feat automation.
 
 # You can support me on Ko-Fi!
 Not at all required, but I'm always happy to have a bit more spending money, uni life is though. >.<
